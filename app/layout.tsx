@@ -13,34 +13,37 @@ export default function RootLayout({
 
         <nav className="bottomNav">
           <Link href="/">
-            <span>⌂</span>
+            <span>🏠</span>
             Home
           </Link>
 
           <Link href="/products">
-            <span>▣</span>
+            <span>💻</span>
             Products
           </Link>
 
           <Link href="/addProduct">
-  <span>+</span>
+  <span>➕</span>
   Add Product
 </Link>
 
-
+<Link href="/editProduct">
+  <span>✍️</span>
+  Edit Product
+</Link>
 
 <Link href="/listAllProducts">
-  <span>−</span>
+  <span>➖</span>
   Delete Products
 </Link>
 
           <Link href="/search">
-            <span>⌕</span>
+            <span>🔍</span>
             Search
           </Link>
 
           <Link href="/profile">
-            <span>○</span>
+            <span>👤</span>
             Profile
           </Link>
         </nav>
