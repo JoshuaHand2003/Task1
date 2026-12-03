@@ -32,6 +32,11 @@ export default function RootLayout({
   Edit Product
 </Link>
 
+<Link href="/singleProduct">
+  <span>📦</span>
+  Single Product
+</Link>
+
 <Link href="/listAllProducts">
   <span>➖</span>
   Delete Products
