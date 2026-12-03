@@ -27,6 +27,13 @@ export default function RootLayout({
   Add Product
 </Link>
 
+
+
+<Link href="/listAllProducts">
+  <span>−</span>
+  Delete Products
+</Link>
+
           <Link href="/search">
             <span>⌕</span>
             Search
