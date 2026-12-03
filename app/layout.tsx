@@ -1,4 +1,3 @@
-// app/layout.tsx
 import "./globals.css";
 import Link from "next/link";
 
@@ -16,6 +15,11 @@ export default function RootLayout({
           <Link href="/">
             <span>⌂</span>
             Home
+          </Link>
+
+          <Link href="/products">
+            <span>▣</span>
+            Products
           </Link>
 
           <Link href="/search">
