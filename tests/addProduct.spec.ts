@@ -184,10 +184,10 @@ test('Short input values can be added successfully', async ({ page }) => {
 // Test 5: Check that long input values can be added
 test('Long input values can be added successfully', async ({ page }) => {
   const details: ProductDetails = {
-    brand: 'LongBrand '.repeat(10),
+    brand: 'LongBrand '.repeat(9) + 'LongBrand',
     model: `LongModel ${'X'.repeat(100)} ${Date.now()}`,
     price: '1499',
-    description: 'Long description '.repeat(100),
+    description: 'Long description '.repeat(100).trim(),
   };
 
   try {
@@ -213,13 +213,29 @@ test('Realistic laptop details can be added successfully', async ({ page }) => {
   }
 });
 
-// Test 7: Check that special characters and wildcards can be submitted
-test('Special characters and wildcards can be added successfully', async ({ page }) => {
+// Test 7: Check that special characters are rejected in product names
+test('Special characters and wildcards are rejected in brand and model', async ({ page }) => {
+  await openAddProductPage(page);
+
+  await page.getByPlaceholder('Brand').fill('Dell?');
+  await page.getByPlaceholder('Model').fill('XPS*13');
+  await page.getByPlaceholder('Price').fill('599');
+  await page.getByPlaceholder('Description').fill('Testing invalid product names');
+
+  await page.getByRole('button', { name: 'Add Laptop' }).click();
+
+  await expect(
+    page.getByText('Brand and model can only contain letters, numbers, spaces and hyphens')
+  ).toBeVisible();
+});
+
+// Test 8: Check that normal punctuation is allowed in descriptions
+test('Descriptions can contain punctuation and special characters', async ({ page }) => {
   const details: ProductDetails = {
-    brand: 'Acer & Co. @2026',
-    model: `XPS-*_%!#-${Date.now()}`,
-    price: '799',
-    description: `Symbols: * % _ & + ! @ # ; quotes " ' and Unicode £ €`,
+    brand: 'Dell',
+    model: `XPS 13 Description Test ${Date.now()}`,
+    price: '899',
+    description: '16GB RAM, 512GB SSD; 2026 model! Includes Wi-Fi and Bluetooth.',
   };
 
   try {
@@ -229,22 +245,46 @@ test('Special characters and wildcards can be added successfully', async ({ page
   }
 });
 
-// Test 8: Check that non-numeric prices are rejected
+// Test 9: Check that non-numeric prices are rejected
 test('Non-numeric prices are rejected', async ({ page }) => {
   await openAddProductPage(page);
 
   await page.getByPlaceholder('Brand').fill('Dell');
   await page.getByPlaceholder('Model').fill('XPS 13');
-  await page.getByPlaceholder('Price').fill('abc');
   await page.getByPlaceholder('Description').fill('Testing invalid price');
 
+  // Try entering letters into the number field
+  const priceField = page.getByPlaceholder('Price');
+
+  await priceField.focus();
+  await page.keyboard.type('abc');
+
   // Check that the number field does not accept text
-  await expect(page.getByPlaceholder('Price')).toHaveValue('');
+  await expect(priceField).toHaveValue('');
 
   await page.getByRole('button', { name: 'Add Laptop' }).click();
 
   // Check that the form rejects the missing price
   await expect(page.getByText('Please fill in all fields')).toBeVisible();
+});
+
+// Test 10: Check that zero and negative prices are rejected
+test('Zero and negative prices are rejected', async ({ page }) => {
+
+  const priceValues = ['0', '-50'];
+
+  for (const price of priceValues) {
+    await openAddProductPage(page);
+
+    await page.getByPlaceholder('Brand').fill('Dell');
+    await page.getByPlaceholder('Model').fill('XPS 13');
+    await page.getByPlaceholder('Price').fill(price);
+    await page.getByPlaceholder('Description').fill('Testing invalid price');
+
+    await page.getByRole('button', { name: 'Add Laptop' }).click();
+
+    await expect(page.getByText('Please enter a valid price')).toBeVisible();
+  }
 });
 
 // WHAT THESE TESTS CHECK:
@@ -257,6 +297,9 @@ test('Non-numeric prices are rejected', async ({ page }) => {
 // - Checks that short input values can be submitted.
 // - Checks that long input values can be submitted.
 // - Checks that realistic letters and numbers can be used.
-// - Checks that special characters and wildcards can be submitted.
+// - Checks that invalid characters and wildcards are rejected in product names.
+// - Checks that descriptions can contain normal punctuation.
 // - Checks that non-numeric prices are rejected.
+// - Checks that zero and negative prices are rejected.
 // - Removes temporary test products after each submission test.
+    

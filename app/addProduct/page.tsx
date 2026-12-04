@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,16 +19,33 @@ export default function Home() {
 
   // Send laptop details to api
   async function saveData() {
-    if (!brand || !model || !price || !description) {
+
+    if (!brand.trim() || !model.trim() || !price || !description.trim()) {
       setMessage("Please fill in all fields");
       return;
     }
 
+    // make sure brand and model only have letters, numbers, spaces and hyphens
+    const validName = /^[a-zA-Z0-9 -]+$/;
+
+    if (!validName.test(brand) || !validName.test(model)) {
+      setMessage("Brand and model can only contain letters, numbers, spaces and hyphens");
+      return;
+    }
+
+    // make it so that the price is a positive number only  
+    const numericPrice = Number(price);
+
+    if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
+      setMessage("Please enter a valid price");
+      return;
+    }
+
     const params = new URLSearchParams({
-      brand,
-      model,
-      price,
-      description,
+      brand: brand.trim(),
+      model: model.trim(),
+      price: String(numericPrice),
+      description: description.trim(),
     });
 
     const res = await fetch(`/api/addProduct?${params}`, {
@@ -68,6 +86,8 @@ export default function Home() {
         <input
           type="number"
           placeholder="Price"
+          min="0.01"
+          step="0.01"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
         />
