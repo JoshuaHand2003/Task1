@@ -10,7 +10,6 @@ const imageUrls: { [key: string]: string } = {
   "Lenovo M15": "https://laptop-images.b-cdn.net/lenovo-m15.jpg",
   "Lenovo X13": "https://laptop-images.b-cdn.net/lenovo-x13.jpg",
   "Lenovo Z16": "https://laptop-images.b-cdn.net/lenovo-z16.jpg",
-  "test laptop" : "https://laptop-images.b-cdn.net/test-laptop.jpg",
 };
 
 export default async function Home() {
