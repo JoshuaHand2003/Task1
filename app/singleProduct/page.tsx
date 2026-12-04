@@ -62,9 +62,9 @@ export default function Home() {
   );
 }
 
-// notes to know
+// notes to use
 // useState) = keeps information on the page.
 // URLSearchParams = gets the product ID for the URL.
-// fetch() = Calls our API.
+// fetch() = Calls api
 // getProduct() = gets the selected laptop
 // setProduct() = sets the returned laptop

@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
 
-  // Store the values entered by the user
+  // keep values entered by the user
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [message, setMessage] = useState("");
+  const [isHydrated, setIsHydrated] = useState(false);
 
-  // Send the laptop details to our API
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
+
+  // Send laptop details to api
   async function saveData() {
     if (!brand || !model || !price || !description) {
       setMessage("Please fill in all fields");
@@ -28,7 +33,8 @@ export default function Home() {
     const res = await fetch(`/api/addProduct?${params}`, {
       method: "GET",
     });
-    // if it goes through reply with the below
+
+    // If it goes throug display that it did
     if (res.ok) {
       setMessage("Laptop added successfully!");
       setBrand("");
@@ -41,7 +47,7 @@ export default function Home() {
   }
 
   return (
-    <section className="page">
+    <section className="page" data-hydrated={isHydrated ? "true" : "false"}>
       <h1>Add Product</h1>
 
       <div className="card">
@@ -72,7 +78,9 @@ export default function Home() {
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        <button onClick={saveData}>Add Laptop</button>
+        <button onClick={saveData}>
+          Add Laptop
+        </button>
 
         <p>{message}</p>
       </div>

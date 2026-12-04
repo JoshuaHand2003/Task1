@@ -113,7 +113,7 @@ export default function Home() {
 
 // things to remember
 // PATCH = updates the existing product.
-// authenticate() = Log into PocketBase.
+// authenticate() = logs us into PocketBase.
 // searchParams = get the information from the URL.
-// update(id, {...}) = update the product with the ID we got.
-// NextResponse.json() = return the result to the browser.
+// update(id,) = update the product with the ID.
+// NextResponse.json() = show the result on the browser.
